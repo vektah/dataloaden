@@ -1,6 +1,7 @@
 package generator
 
 import (
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -23,4 +24,14 @@ func parse(s string) *goType {
 	}
 
 	return t
+}
+
+func TestMapValueType(t *testing.T) {
+	err := writeTemplate(filepath.Join(t.TempDir(), "objectloader_gen.go"), templateData{
+		Package: "example",
+		Name:    "ObjectLoader",
+		KeyType: parse("string"),
+		ValType: parse("map[string]interface{}"),
+	})
+	require.NoError(t, err)
 }
