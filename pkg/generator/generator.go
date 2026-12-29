@@ -3,6 +3,7 @@ package generator
 import (
 	"bytes"
 	"fmt"
+	"go/token"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -34,6 +35,15 @@ func (t *goType) String() string {
 	}
 
 	return t.Modifiers + t.Name
+}
+
+// SliceName names the collected results without using a type expression as an identifier.
+func (t *goType) SliceName() string {
+	name := lcFirst(t.Name) + "s"
+	if !token.IsIdentifier(name) {
+		return "values"
+	}
+	return name
 }
 
 func (t *goType) IsPtr() bool {

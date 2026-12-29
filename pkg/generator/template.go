@@ -130,12 +130,12 @@ func (l *{{.Name}}) LoadAll(keys []{{.KeyType}}) ([]{{.ValType.String}}, []error
 		results[i] = l.LoadThunk(key)
 	}
 
-	{{.ValType.Name|lcFirst}}s := make([]{{.ValType.String}}, len(keys))
+	{{.ValType.SliceName}} := make([]{{.ValType.String}}, len(keys))
 	errors := make([]error, len(keys))
 	for i, thunk := range results {
-		{{.ValType.Name|lcFirst}}s[i], errors[i] = thunk()
+		{{.ValType.SliceName}}[i], errors[i] = thunk()
 	}
-	return {{.ValType.Name|lcFirst}}s, errors
+	return {{.ValType.SliceName}}, errors
 }
 
 // LoadAllThunk returns a function that when called will block waiting for a {{.ValType.Name}}s.
@@ -147,12 +147,12 @@ func (l *{{.Name}}) LoadAllThunk(keys []{{.KeyType}}) (func() ([]{{.ValType.Stri
 		results[i] = l.LoadThunk(key)
 	}
 	return func() ([]{{.ValType.String}}, []error) {
-		{{.ValType.Name|lcFirst}}s := make([]{{.ValType.String}}, len(keys))
+		{{.ValType.SliceName}} := make([]{{.ValType.String}}, len(keys))
 		errors := make([]error, len(keys))
 		for i, thunk := range results {
-			{{.ValType.Name|lcFirst}}s[i], errors[i] = thunk()
+			{{.ValType.SliceName}}[i], errors[i] = thunk()
 		}
-		return {{.ValType.Name|lcFirst}}s, errors
+		return {{.ValType.SliceName}}, errors
 	}
 }
 
